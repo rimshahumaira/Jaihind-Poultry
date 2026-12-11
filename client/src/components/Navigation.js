@@ -18,6 +18,7 @@ function Navigation({ active, user }) {
     { id: 'expenses', icon: '💸', label: 'Expenses', path: '/expenses', roles: ['ADMIN', 'SALES_USER'] },
     { id: 'stock', icon: '📈', label: 'Stock', path: '/stock', roles: ['ADMIN'] },
     { id: 'settings', icon: '⚙️', label: 'Settings', path: '/settings', roles: ['ADMIN'] },
+    { id: 'activity-log', icon: '📋', label: 'Activity Log', path: '/activity-log', roles: ['ADMIN'] },
 
     // Godown Items
     { id: 'godown-dashboard', icon: '🏠', label: 'Dashboard', path: '/godown', roles: ['GODOWN_MANAGER'] },

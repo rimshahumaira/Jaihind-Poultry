@@ -28,6 +28,7 @@ import GodownExpenses from './pages/GodownExpenses';
 import GodownPayments from './pages/GodownPayments';
 import GodownCustomerLedger from './pages/GodownCustomerLedger';
 import GodownReports from './pages/GodownReports';
+import ActivityLog from './pages/ActivityLog';
 
 const API = axios.create({
   baseURL: '/api'
@@ -152,6 +153,7 @@ function App() {
           <Route path="/business" element={<ProtectedRoute roles={['ADMIN']}><BusinessDetails user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/data-protection" element={<ProtectedRoute roles={['ADMIN']}><DataProtection user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/settings" element={<ProtectedRoute roles={['ADMIN']}><Settings user={user} onLogout={handleLogout} /></ProtectedRoute>} />
+          <Route path="/activity-log" element={<ProtectedRoute roles={['ADMIN']}><ActivityLog user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/access-denied" element={<AccessDenied user={user} onLogout={handleLogout} />} />
 
           {/* Godown Routes */}
