@@ -2,6 +2,7 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../database');
 const { requireRole } = require('../middleware/auth');
+const { logActivity } = require('./activity-log');
 const router = express.Router();
 
 const generateBillNumber = async (date) => {
@@ -40,6 +41,22 @@ router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, bill_number, date, customer_id, customer_name, cage_lot_number || null, weight, bird_count || 0, rate, amount, payment_status || 'Pending', notes || null, req.user.id, req.user.username, req.user.role]
     );
+
+    // Log activity for SALES_USER
+    if (req.user.role === 'SALES_USER') {
+      await logActivity(
+        'create',
+        'sale',
+        id,
+        `Sale created: Bill ${bill_number}`,
+        req.user.id,
+        req.user.username,
+        req.user.role,
+        customer_name,
+        amount,
+        weight
+      );
+    }
 
     // Update customer stats
     const customer = await db.get('SELECT * FROM customers WHERE id = ?', [customer_id]);

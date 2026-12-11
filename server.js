@@ -19,6 +19,7 @@ const backupRoutes = require('./routes/backup');
 const businessRoutes = require('./routes/business');
 const godownRoutes = require('./routes/godown');
 const notificationsRoutes = require('./routes/notifications');
+const activityLogRoutes = require('./routes/activity-log');
 const { verifyToken } = require('./middleware/auth');
 
 const app = express();
@@ -95,6 +96,7 @@ app.use('/api/backup', verifyToken, backupRoutes);
 app.use('/api/business', businessRoutes);
 app.use('/api/godown', verifyToken, godownRoutes);
 app.use('/api/notifications', verifyToken, notificationsRoutes);
+app.use('/api/activity-log', verifyToken, activityLogRoutes);
 
 // Serve static files from React build
 app.use(express.static(path.join(__dirname, 'client/build')));

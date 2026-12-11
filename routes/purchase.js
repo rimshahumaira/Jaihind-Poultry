@@ -2,6 +2,7 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../database');
 const { requireRole } = require('../middleware/auth');
+const { logActivity } = require('./activity-log');
 const router = express.Router();
 
 router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
@@ -20,6 +21,22 @@ router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
        VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
       [id, date, supplier_id || null, supplier_name, weight, bird_count || 0, rate, amount, cage_lot_number || null, notes || null]
     );
+
+    // Log activity for SALES_USER
+    if (req.user.role === 'SALES_USER') {
+      await logActivity(
+        'create',
+        'purchase',
+        id,
+        `Purchase created from ${supplier_name}`,
+        req.user.id,
+        req.user.username,
+        req.user.role,
+        supplier_name,
+        amount,
+        weight
+      );
+    }
 
     // Update supplier stats
     if (supplier_id) {

@@ -2,6 +2,7 @@ const express = require('express');
 const { v4: uuidv4 } = require('uuid');
 const db = require('../database');
 const { requireRole } = require('../middleware/auth');
+const { logActivity } = require('./activity-log');
 const router = express.Router();
 
 router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
@@ -24,6 +25,22 @@ router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
        VALUES (?, ?, ?, ?, ?)`,
       [id, date, category, amount, description || null]
     );
+
+    // Log activity for SALES_USER
+    if (req.user.role === 'SALES_USER') {
+      await logActivity(
+        'create',
+        'expense',
+        id,
+        `Expense created: ${category}`,
+        req.user.id,
+        req.user.username,
+        req.user.role,
+        null,
+        amount,
+        null
+      );
+    }
 
     res.json({ id, date, category, amount, description });
   } catch (error) {

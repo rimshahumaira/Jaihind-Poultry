@@ -603,6 +603,27 @@ const dbAsync = {
           if (err && !err.message.includes('already exists')) console.log('Created notifications table');
         });
 
+        // Activity Log table (for SALES_USER entry tracking)
+        db.run(`
+          CREATE TABLE IF NOT EXISTS activity_log (
+            id TEXT PRIMARY KEY,
+            action_type TEXT NOT NULL,
+            entity_type TEXT NOT NULL,
+            entity_id TEXT,
+            details TEXT,
+            user_id TEXT NOT NULL,
+            username TEXT NOT NULL,
+            user_role TEXT NOT NULL,
+            customer_id TEXT,
+            customer_name TEXT,
+            amount REAL,
+            quantity REAL,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+          )
+        `, (err) => {
+          if (err && !err.message.includes('already exists')) console.log('Created activity_log table');
+        });
+
         // Create indexes for Godown tables
         db.run(`CREATE INDEX IF NOT EXISTS idx_godown_sales_date ON godown_sales(date)`, (err) => {
           if (err) console.log('Index godown_sales_date creation note:', err?.message);

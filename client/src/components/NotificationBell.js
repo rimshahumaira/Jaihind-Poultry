@@ -7,6 +7,40 @@ function NotificationBell({ user }) {
   const [showPanel, setShowPanel] = useState(false);
   const [loading, setLoading] = useState(false);
 
+  // Add CSS animation
+  const style = document.createElement('style');
+  if (!document.head.querySelector('style[data-notification-bell]')) {
+    style.setAttribute('data-notification-bell', 'true');
+    style.textContent = `
+      @keyframes slideIn {
+        from {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+        to {
+          transform: translateX(0);
+          opacity: 1;
+        }
+      }
+      @keyframes slideOut {
+        from {
+          transform: translateX(0);
+          opacity: 1;
+        }
+        to {
+          transform: translateX(100%);
+          opacity: 0;
+        }
+      }
+      @media (max-width: 768px) {
+        .notification-panel {
+          max-width: 100% !important;
+        }
+      }
+    `;
+    document.head.appendChild(style);
+  }
+
   // Fetch unread notifications on component mount and periodically
   useEffect(() => {
     if (user?.role === 'ADMIN') {
@@ -120,20 +154,28 @@ function NotificationBell({ user }) {
       {/* Notification Panel */}
       {showPanel && (
         <div style={{
-          position: 'absolute',
-          top: '50px',
+          position: 'fixed',
+          top: '0',
+          left: '0',
           right: '0',
-          width: '400px',
-          maxHeight: '500px',
-          background: 'white',
-          border: '1px solid #bdc3c7',
-          borderRadius: '8px',
-          boxShadow: '0 4px 12px rgba(0,0,0,0.15)',
-          zIndex: 1000,
-          overflow: 'hidden',
+          bottom: '0',
+          background: 'rgba(0,0,0,0.5)',
+          zIndex: 999,
           display: 'flex',
-          flexDirection: 'column'
-        }}>
+          justifyContent: 'flex-end'
+        }} onClick={() => setShowPanel(false)}>
+          <div style={{
+            position: 'relative',
+            width: '100%',
+            maxWidth: '450px',
+            height: '100vh',
+            background: 'white',
+            boxShadow: '-4px 0 12px rgba(0,0,0,0.15)',
+            overflow: 'hidden',
+            display: 'flex',
+            flexDirection: 'column',
+            animation: 'slideIn 0.3s ease-out'
+          }} onClick={(e) => e.stopPropagation()}>
           {/* Header */}
           <div style={{
             padding: '12px 16px',
@@ -165,7 +207,7 @@ function NotificationBell({ user }) {
           <div style={{
             flex: 1,
             overflowY: 'auto',
-            maxHeight: '400px'
+            overflowX: 'hidden'
           }}>
             {loading ? (
               <div style={{ padding: '20px', textAlign: 'center', color: '#999' }}>
@@ -197,27 +239,30 @@ function NotificationBell({ user }) {
                     display: 'flex',
                     justifyContent: 'space-between',
                     alignItems: 'flex-start',
-                    gap: '8px'
+                    gap: '8px',
+                    flexWrap: 'wrap'
                   }}>
-                    <div style={{ flex: 1 }}>
+                    <div style={{ flex: 1, minWidth: '0' }}>
                       <div style={{
                         fontWeight: notification.is_read ? '400' : '600',
-                        fontSize: '13px',
+                        fontSize: '14px',
                         color: '#2c3e50',
-                        marginBottom: '4px'
+                        marginBottom: '4px',
+                        wordBreak: 'break-word'
                       }}>
                         {notification.title}
                       </div>
                       <div style={{
-                        fontSize: '12px',
+                        fontSize: '13px',
                         color: '#666',
-                        marginBottom: '4px'
+                        marginBottom: '4px',
+                        wordBreak: 'break-word'
                       }}>
                         {notification.message}
                       </div>
                       {notification.amount && (
                         <div style={{
-                          fontSize: '12px',
+                          fontSize: '13px',
                           color: '#27ae60',
                           fontWeight: '500',
                           marginBottom: '4px'
@@ -227,14 +272,14 @@ function NotificationBell({ user }) {
                       )}
                       {notification.created_by_username && (
                         <div style={{
-                          fontSize: '11px',
+                          fontSize: '12px',
                           color: '#999'
                         }}>
                           By: {notification.created_by_username}
                         </div>
                       )}
                       <div style={{
-                        fontSize: '10px',
+                        fontSize: '11px',
                         color: '#bdc3c7',
                         marginTop: '4px'
                       }}>
@@ -243,7 +288,8 @@ function NotificationBell({ user }) {
                     </div>
                     <div style={{
                       display: 'flex',
-                      gap: '4px'
+                      gap: '4px',
+                      flexShrink: 0
                     }}>
                       {!notification.is_read && (
                         <button
@@ -287,6 +333,7 @@ function NotificationBell({ user }) {
               ))
             )}
           </div>
+        </div>
         </div>
       )}
     </div>
