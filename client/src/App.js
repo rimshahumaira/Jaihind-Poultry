@@ -140,12 +140,12 @@ function App() {
         <Routes>
           <Route path="/" element={<HomepageRoute />} />
           <Route path="/sales" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><Sales user={user} onLogout={handleLogout} /></ProtectedRoute>} />
-          <Route path="/purchase" element={<ProtectedRoute roles={['ADMIN']}><Purchase user={user} onLogout={handleLogout} /></ProtectedRoute>} />
+          <Route path="/purchase" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><Purchase user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/stock" element={<ProtectedRoute roles={['ADMIN']}><Stock user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/reports" element={<ProtectedRoute roles={['ADMIN']}><Reports user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/customers" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><Customers user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/suppliers" element={<ProtectedRoute roles={['ADMIN']}><Suppliers user={user} onLogout={handleLogout} /></ProtectedRoute>} />
-          <Route path="/expenses" element={<ProtectedRoute roles={['ADMIN']}><Expenses user={user} onLogout={handleLogout} /></ProtectedRoute>} />
+          <Route path="/expenses" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><Expenses user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/collections" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><Collections user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/customer/:id/ledger" element={<ProtectedRoute roles={['ADMIN', 'SALES_USER']}><CustomerLedger user={user} onLogout={handleLogout} /></ProtectedRoute>} />
           <Route path="/users" element={<ProtectedRoute roles={['ADMIN']}><Users user={user} onLogout={handleLogout} /></ProtectedRoute>} />

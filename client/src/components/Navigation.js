@@ -13,9 +13,9 @@ function Navigation({ active, user }) {
     { id: 'dashboard', icon: '📊', label: 'Dashboard', path: '/', roles: ['ADMIN'] },
     { id: 'sales', icon: '💰', label: 'Sales', path: '/sales', roles: ['ADMIN', 'SALES_USER'] },
     { id: 'customers', icon: '👥', label: 'Customers', path: '/customers', roles: ['ADMIN', 'SALES_USER'] },
-    { id: 'purchase', icon: '📦', label: 'Purchase', path: '/purchase', roles: ['ADMIN'] },
+    { id: 'purchase', icon: '📦', label: 'Purchase', path: '/purchase', roles: ['ADMIN', 'SALES_USER'] },
     { id: 'reports', icon: '📋', label: 'Reports', path: '/reports', roles: ['ADMIN'] },
-    { id: 'expenses', icon: '💸', label: 'Expenses', path: '/expenses', roles: ['ADMIN'] },
+    { id: 'expenses', icon: '💸', label: 'Expenses', path: '/expenses', roles: ['ADMIN', 'SALES_USER'] },
     { id: 'stock', icon: '📈', label: 'Stock', path: '/stock', roles: ['ADMIN'] },
     { id: 'settings', icon: '⚙️', label: 'Settings', path: '/settings', roles: ['ADMIN'] },
 

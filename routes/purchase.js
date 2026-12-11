@@ -4,7 +4,7 @@ const db = require('../database');
 const { requireRole } = require('../middleware/auth');
 const router = express.Router();
 
-router.post('/', requireRole(['ADMIN']), async (req, res) => {
+router.post('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const { date, supplier_id, supplier_name, weight, bird_count, rate, cage_lot_number, notes } = req.body;
 
@@ -38,7 +38,7 @@ router.post('/', requireRole(['ADMIN']), async (req, res) => {
   }
 });
 
-router.get('/', requireRole(['ADMIN']), async (req, res) => {
+router.get('/', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const { fromDate, toDate } = req.query;
     let sql = `SELECT * FROM purchases WHERE 1=1`;
@@ -62,7 +62,7 @@ router.get('/', requireRole(['ADMIN']), async (req, res) => {
   }
 });
 
-router.get('/:id', requireRole(['ADMIN']), async (req, res) => {
+router.get('/:id', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const purchase = await db.get(`SELECT * FROM purchases WHERE id = ?`, [req.params.id]);
     if (!purchase) {
@@ -74,7 +74,7 @@ router.get('/:id', requireRole(['ADMIN']), async (req, res) => {
   }
 });
 
-router.put('/:id', requireRole(['ADMIN']), async (req, res) => {
+router.put('/:id', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const { date, supplier_id, supplier_name, weight, bird_count, rate, cage_lot_number, notes } = req.body;
 
@@ -139,7 +139,7 @@ router.delete('/:id', requireRole(['ADMIN']), async (req, res) => {
   }
 });
 
-router.get('/stats/daily', requireRole(['ADMIN']), async (req, res) => {
+router.get('/stats/daily', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const { date } = req.query;
     if (!date) {
