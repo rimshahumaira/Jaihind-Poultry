@@ -132,7 +132,15 @@ function Expenses({ user, onLogout }) {
         </div>
 
         {!showForm && (
-          <button className="btn btn-warning btn-block mb-3" onClick={() => setShowForm(true)}>
+          <button className="btn btn-warning btn-block mb-3" onClick={() => {
+            setFormData({
+              date: date,
+              category: 'Labour',
+              amount: '',
+              description: ''
+            });
+            setShowForm(true);
+          }}>
             + Add New Expense
           </button>
         )}
