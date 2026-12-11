@@ -114,7 +114,7 @@ router.get('/:id/ledger', requireRole(['ADMIN', 'SALES_USER']), async (req, res)
   }
 });
 
-router.post('/:id/pay', async (req, res) => {
+router.post('/:id/pay', requireRole(['ADMIN', 'SALES_USER']), async (req, res) => {
   try {
     const { amount, saleId, notes, payment_date, payment_mode } = req.body;
     const paymentId = uuidv4();
@@ -135,6 +135,26 @@ router.post('/:id/pay', async (req, res) => {
       'UPDATE customers SET outstanding_amount = ? WHERE id = ?',
       [newOutstanding, req.params.id]
     );
+
+    // Create notification if made by SALES_USER
+    if (req.user.role === 'SALES_USER') {
+      const notificationId = uuidv4();
+      await db.run(
+        `INSERT INTO notifications (id, type, title, message, customer_id, customer_name, amount, created_by_username, created_by_role)
+         VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+        [
+          notificationId,
+          'collection',
+          'New Collection',
+          `Payment of ₹${amount} received from ${customer.name}`,
+          req.params.id,
+          customer.name,
+          amount,
+          req.user.username,
+          req.user.role
+        ]
+      );
+    }
 
     res.json({ success: true, paymentId });
   } catch (error) {

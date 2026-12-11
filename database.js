@@ -584,6 +584,25 @@ const dbAsync = {
           if (err && !err.message.includes('already exists')) console.log('Created godown_payments table');
         });
 
+        // Notifications table (for collection notifications)
+        db.run(`
+          CREATE TABLE IF NOT EXISTS notifications (
+            id TEXT PRIMARY KEY,
+            type TEXT NOT NULL,
+            title TEXT NOT NULL,
+            message TEXT NOT NULL,
+            customer_id TEXT,
+            customer_name TEXT,
+            amount REAL,
+            created_by_username TEXT,
+            created_by_role TEXT,
+            is_read INTEGER DEFAULT 0,
+            created_at DATETIME DEFAULT CURRENT_TIMESTAMP
+          )
+        `, (err) => {
+          if (err && !err.message.includes('already exists')) console.log('Created notifications table');
+        });
+
         // Create indexes for Godown tables
         db.run(`CREATE INDEX IF NOT EXISTS idx_godown_sales_date ON godown_sales(date)`, (err) => {
           if (err) console.log('Index godown_sales_date creation note:', err?.message);
