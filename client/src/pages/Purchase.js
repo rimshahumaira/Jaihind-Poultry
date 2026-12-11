@@ -155,7 +155,19 @@ function Purchase({ user, onLogout }) {
         </div>
 
         {!showForm && (
-          <button className="btn btn-primary btn-block mb-3" onClick={() => setShowForm(true)}>
+          <button className="btn btn-primary btn-block mb-3" onClick={() => {
+            setFormData({
+              date: date,
+              supplier_id: '',
+              supplier_name: '',
+              weight: '',
+              bird_count: '',
+              rate: '',
+              cage_lot_number: '',
+              notes: ''
+            });
+            setShowForm(true);
+          }}>
             + Add New Purchase
           </button>
         )}

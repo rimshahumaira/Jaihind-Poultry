@@ -427,7 +427,19 @@ Thank you for your business!
             </div>
 
             {!showForm && (
-              <button className="btn btn-success btn-block mb-3" onClick={() => setShowForm(true)}>
+              <button className="btn btn-success btn-block mb-3" onClick={() => {
+                setFormData({
+                  date: date,
+                  customer_id: '',
+                  customer_name: '',
+                  weight: '',
+                  bird_count: '',
+                  rate: '',
+                  payment_status: 'Pending',
+                  notes: ''
+                });
+                setShowForm(true);
+              }}>
                 + Add New Sale
               </button>
             )}
