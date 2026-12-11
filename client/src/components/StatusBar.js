@@ -1,4 +1,5 @@
 import React from 'react';
+import NotificationBell from './NotificationBell';
 
 function StatusBar({ user, onLogout }) {
   return (
@@ -20,13 +21,16 @@ function StatusBar({ user, onLogout }) {
           </div>
         )}
       </div>
-      <button
-        onClick={onLogout}
-        style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', fontSize: '16px', padding: '4px 8px' }}
-        title="Logout"
-      >
-        🚪
-      </button>
+      <div style={{ display: 'flex', alignItems: 'center', gap: '8px' }}>
+        <NotificationBell user={user} />
+        <button
+          onClick={onLogout}
+          style={{ background: 'none', border: 'none', color: 'white', cursor: 'pointer', fontSize: '16px', padding: '4px 8px' }}
+          title="Logout"
+        >
+          🚪
+        </button>
+      </div>
     </div>
   );
 }
